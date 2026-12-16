@@ -7,11 +7,14 @@
     "test": "node --test",
     "lint": "node --check index.js && node --check lib/mongodb-ops.js && node --check test/mongodb-ops.test.js && node --check test/mongodb-write-errors.test.js && node --check test/mongodb-topology-diagnostics.test.js"
   },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
-    "mongodb": "^6.8.0"
+    "mongodb": "^7.10.0"
   },
   "devDependencies": {
-    "mongodb-memory-server": "^11.2.0"
+    "mongodb-memory-server": "^12.0.0"
   },
   "repository": {
     "type": "git",
