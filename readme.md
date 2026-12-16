@@ -112,9 +112,9 @@ Constructor: `new MongoDBToolSet(collectionName, connString)`. Instance methods 
 
 ## Changelog
 
-### 0.12.0
+### 0.11.4
 - **Security:** upgraded the `mongodb` driver from v6 to `^7.10.0`. This fixes CVE-2026-126837 / GHSA-qmhq-mh7j-xr7c (critical: SRV host validation could send `mongodb+srv://` traffic outside the expected domain; patched in 7.8.0) and GHSA-c5cf-gf4q-92vj (moderate: OIDC `ENVIRONMENT` confusion; patched in 7.9.0). Neither has a v6 fix.
-- **Breaking:** requires Node.js 20.19 or newer (driver v7 and `bson` v7 dropped Node 16 and 18). The library's own API is unchanged.
+- **Requires Node.js 20.19 or newer** (driver v7 and `bson` v7 dropped Node 16 and 18). The library's own API is unchanged.
 - Driver v7 removed the no-op `useNewUrlParser` / `useUnifiedTopology` options and now rejects them with a `MongoParseError`, both in `MongoDBOps.clientOptions` and as `?useNewUrlParser=true` style connection-string parameters. Remove them before upgrading.
 - Dev: `mongodb-memory-server` 11 → 12 (it bundled a vulnerable driver).
 
