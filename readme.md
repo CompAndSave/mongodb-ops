@@ -10,7 +10,7 @@ Lightweight read/write helpers for MongoDB with a **shared, self-managing client
 npm install mongodb-ops
 ```
 
-Requires Node.js 16+ and bundles the official `mongodb` driver (v6).
+Requires Node.js 20.19+ and bundles the official `mongodb` driver (v7).
 
 ## Exports
 
@@ -111,6 +111,12 @@ Constructor: `new MongoDBToolSet(collectionName, connString)`. Instance methods 
 `getData`, `search`, `writeData(type, …)`, `writeBulkData(type, …, ordered)`, `getCollectionCount`, `getObjectId`, `getDbClient`, `closeDBConn`.
 
 ## Changelog
+
+### 0.12.0
+- **Security:** upgraded the `mongodb` driver from v6 to `^7.10.0`. This fixes CVE-2026-126837 / GHSA-qmhq-mh7j-xr7c (critical: SRV host validation could send `mongodb+srv://` traffic outside the expected domain; patched in 7.8.0) and GHSA-c5cf-gf4q-92vj (moderate: OIDC `ENVIRONMENT` confusion; patched in 7.9.0). Neither has a v6 fix.
+- **Breaking:** requires Node.js 20.19 or newer (driver v7 and `bson` v7 dropped Node 16 and 18). The library's own API is unchanged.
+- Driver v7 removed the no-op `useNewUrlParser` / `useUnifiedTopology` options and now rejects them with a `MongoParseError`, both in `MongoDBOps.clientOptions` and as `?useNewUrlParser=true` style connection-string parameters. Remove them before upgrading.
+- Dev: `mongodb-memory-server` 11 → 12 (it bundled a vulnerable driver).
 
 ### 0.11.3
 - **Topology diagnostics:** errors carrying a topology (`MongoServerSelectionError.reason`) emit one `[mongodb-ops] <connect|writeData|writeBulkData>` line through `console.error`, listing each host's type, round-trip time and last error. Host addresses and replica-set `setName` are intentionally logged; complete URIs and userinfo are redacted from diagnostic text. Connection strings are never passed to the logger.
